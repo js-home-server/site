@@ -8,7 +8,7 @@
 
 	const SITE_URL = 'https://js195.co.uk';
 	const DESCRIPTION =
-		'Joshua Smith — data engineer building real-time, scientific, and ML systems. Case studies, projects, and a home server lab.';
+		'Joshua Smith — quantitative analyst building real-time, scientific, and ML systems. Case studies, projects, and a home server lab.';
 
 	/* Worked out once here instead of repeated per page — page.url.pathname already carries the trailing slash SvelteKit resolved. */
 	let canonical = $derived(SITE_URL + page.url.pathname);
@@ -34,15 +34,15 @@
 	<link rel="canonical" href={canonical} />
 	<meta property="og:site_name" content="Joshua Smith" />
 	<meta property="og:type" content="website" />
-	<meta property="og:title" content="Joshua Smith — Data Engineer" />
+	<meta property="og:title" content="Joshua Smith — Quantitative Analyst" />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:image" content={ogImage} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="Joshua Smith — Data Engineer" />
+	<meta property="og:image:alt" content="Joshua Smith — Quantitative Analyst" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Joshua Smith — Data Engineer" />
+	<meta name="twitter:title" content="Joshua Smith — Quantitative Analyst" />
 	<meta name="twitter:description" content={DESCRIPTION} />
 	<meta name="twitter:image" content={ogImage} />
 </svelte:head>

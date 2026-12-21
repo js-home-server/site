@@ -6,7 +6,12 @@
 	/* Rail stops, most recent first. No `points` = a single line of prose. */
 	const MILESTONES = [
 		{
-			period: '2024 — Present',
+			period: '2026 — Present',
+			title: 'Quantitative Analyst, Federated Hermes',
+			detail: 'Quantitative Global Equity, London.'
+		},
+		{
+			period: '2024 — 2026',
 			title: 'Graduate Engineer, AWE',
 			detail: 'Turning noisy, high-volume signals into fast, reliable estimates.',
 			tools: ['Slurm', 'Python', 'scikit-learn', 'NumPy', 'MATLAB', 'CUDA'],

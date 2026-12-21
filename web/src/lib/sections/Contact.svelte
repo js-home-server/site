@@ -211,7 +211,7 @@
 
 			<p class="headline">What's on your radar?</p>
 			<p class="lede">
-				Whether it's an opportunity, an interesting problem, or a question: get in contact.
+				Whether it's an interesting problem or a question: get in contact.
 				I'd love to connect.
 			</p>
 

@@ -14,7 +14,7 @@
 </script>
 
 <svelte:head>
-	<title>Joshua Smith — Graduate Engineer</title>
+	<title>Joshua Smith — Quantitative Analyst</title>
 </svelte:head>
 
 <div class="landing" id="home" style:--measured-bar-height={barHeight ? `${barHeight}px` : undefined}>
@@ -26,7 +26,7 @@
 
 		<div class="identity">
 			<h1>Joshua Smith</h1>
-			<p class="tagline">Graduate engineer at AWE, seeking data engineering and quantitative research roles.<br class="tagline-break" /> I turn numbers into models, decisions, and the occasional bull.</p>
+			<p class="tagline">Quantitative analyst at Federated Hermes, working in global equities.<br class="tagline-break" /> I turn numbers into models, decisions, and the occasional bull.</p>
 			<ActionLink variant="cta" direction="site" href="#projects" class="hero-cta">View my work</ActionLink>
 		</div>
 	</div>
