@@ -3,9 +3,11 @@
 My portfolio site. Static SvelteKit, served by Caddy in a container on my own
 hardware, reached through a Cloudflare tunnel — no inbound ports open.
 
-Four things live here: the portfolio itself, a dashboard for the box the site
-runs on, and write-ups of an orderflow collector and an ASCII art renderer. The
-dashboard reads a separate status API; everything else is static.
+Three things live here: the portfolio with a case study per project, a dashboard
+for the box the site runs on, and a calendar of how complete each day of the
+market data archive is. The dashboard reads a separate status API, and the calendar
+reads JSON from a read-only folder mounted into the container. Everything else is
+static.
 
 ## Running it
 

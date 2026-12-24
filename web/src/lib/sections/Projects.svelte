@@ -36,7 +36,8 @@
 			name: 'Market data archive',
 			blurb: 'Market data is expensive, so I record my own. A metal server at home and a cloud VM capture every trade on seven exchanges. Over a billion rows.',
 			tools: ['Python', 'asyncio', 'PyArrow'],
-			route: '/projects/orderflow/',
+			route: '/projects/archive/',
+			archive: '/projects/archive/calendar/',
 			brief: 'orderflow',
 			visual: { component: ProjectTable, props: tapeTable, title: 'BTC aggregated tape', meta: '8 Nov 2026, 7 venues' }
 		},
@@ -45,7 +46,7 @@
 			blurb: 'A market-neutral, cross-sectional strategy: rank 100 coins by net taker flow, long the top, short the bottom, beta-hedged. Net Sharpe: 2.39.',
 			tools: ['Python', 'NumPy', 'Pandas'],
 			url: 'https://github.com/JS195/orderflow-alpha',
-			route: '/projects/orderflow/',
+			route: '/projects/strategy/',
 			brief: 'strategy',
 			visual: { component: ProjectTearsheet, title: 'Backtest tearsheet', meta: '2020 to 2026, 15.2×' }
 		},
@@ -87,7 +88,7 @@
 		<h2 class="section-title">Projects</h2>
 
 		<div class="cards">
-			{#each PROJECTS as { name, blurb, tools, url, live, pypi, docs, route, brief, visual } (name)}
+			{#each PROJECTS as { name, blurb, tools, url, live, archive, pypi, docs, route, brief, visual } (name)}
 				<article id={brief} class="card">
 					<div class="identity">
 						<h3>{name}</h3>
@@ -105,11 +106,12 @@
 
 					<div class="actions">
 						<ActionLink variant="button" direction="site" href={route}>Read case study</ActionLink>
-						{#if url || pypi || docs || live}
+						{#if url || pypi || docs || live || archive}
 							<nav class="links" aria-label={`${name} links`}>
 								{#if url}<ActionLink direction="external" href={url}><span class="link-label"><Logo name="GitHub" />GitHub</span></ActionLink>{/if}
 								{#if pypi}<ActionLink direction="external" href={pypi}><span class="link-label"><Icon name="cube" />PyPI</span></ActionLink>{/if}
 								{#if docs}<ActionLink direction="external" href={docs}><span class="link-label"><Icon name="book" />Docs</span></ActionLink>{/if}
+								{#if archive}<ActionLink direction="site" href={archive}><span class="link-label"><Icon name="database" />Archive</span></ActionLink>{/if}
 								{#if live}<ActionLink direction="site" href={live}><span class="link-label"><Icon name="chart" />Open dashboard</span></ActionLink>{/if}
 							</nav>
 						{/if}

@@ -11,6 +11,18 @@
 	encode gzip zstd
 
 	route {
+		# The archive calendar's JSON, mounted read-only. Matched on the address exactly as
+		# sent, so no encoded or dotted spelling of it gets here. Everything else is 404.
+		@archive vars_regexp {http.request.uri} ^/data/completeness/(index|[0-9]{4}-(0[1-9]|1[0-2]))\.json(\?.*)?$
+		handle @archive {
+			root * /srv/completeness
+			uri strip_prefix /data/completeness
+			header Cache-Control "public, max-age=300"
+			file_server
+		}
+		@archive_other path /data/completeness /data/completeness/*
+		respond @archive_other 404
+
 		# Defense-in-depth: never serve dotfiles (the build has none today).
 		@dotfiles path_regexp /\.[^/]
 		respond @dotfiles 404

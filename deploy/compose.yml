@@ -27,6 +27,9 @@ services:
     pids_limit: 64
     # Loopback-only on the host; the Cloudflare tunnel targets this.
     ports: ["127.0.0.1:8081:8081"]
+    # The archive calendar's JSON, refreshed daily from outside. Read-only here.
+    # Relative to this file, so it sits beside the deploy folder.
+    volumes: ["../site-data/completeness:/srv/completeness:ro"]
     tmpfs:
       - /tmp:mode=1777,size=16m,noexec,nosuid
     logging:

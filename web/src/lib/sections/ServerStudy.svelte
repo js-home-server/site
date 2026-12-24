@@ -15,14 +15,14 @@
 		{ label: 'host', value: 'i5-6600T, 4 cores, 8 GB' },
 		{ label: 'disks', value: '224 GB SSD + 512 GB NVMe' },
 		{ label: 'os', value: 'Debian 13, kernel 6.12' },
-		{ label: 'runtime', value: '8 containers, Compose' },
+		{ label: 'runtime', value: '9 containers, Compose' },
 		{ label: 'api', value: 'FastAPI, Python 3.13' },
 		{ label: 'code', value: '1,470 lines, 248 of them tests' }
 	];
 
 	const HEADLINE = [
-		{ figure: '3.0', unit: 'W', note: 'median processor draw over 30 days, 15 W at the peak' },
-		{ figure: '0', unit: 'open ports', note: 'nothing on the box listens; ingress is one outbound tunnel' },
+		{ figure: '3.5', unit: 'W', note: 'median processor draw over 30 days, 17.5 W at the peak' },
+		{ figure: '0', unit: 'open ports', note: 'nothing is reachable from the internet; ingress is one outbound tunnel' },
 		{ figure: '229', unit: 'lines', note: 'the two collectors that replaced cAdvisor' },
 		{ figure: '4', unit: 'states', note: 'live, stale, partial or unavailable, per group, in every response' }
 	];
@@ -43,7 +43,7 @@
 			title: 'Never written',
 			icon: 'shield',
 			items: [
-				'Process lists, command lines, environment, filenames, anything about what the archive holds',
+				'Process lists, command lines, environment, filenames',
 				'Container IDs, image digests, internal addresses, the name of any container not on the list',
 				'Upstream time-source addresses, turned into labels before the metric exists',
 				'Precise location. The host is published at the middle of the country, flagged approximate'
@@ -67,7 +67,7 @@
 		title: 'How a number gets out',
 		stages: [
 			{ name: 'Host + Docker', icon: 'machine', detail: 'chronyc, inspect' },
-			{ name: 'Collectors', brand: 'Python', detail: 'cron, 60 s' },
+			{ name: 'Collectors', brand: 'Python', detail: 'timer, 60 s' },
 			{ name: 'Textfile', icon: 'exporters', detail: 'atomic rename' },
 			{ name: 'node_exporter', icon: 'hexagon', detail: 'read-only mount' },
 			{ name: 'Prometheus', brand: 'Prometheus', detail: '15 s scrape' },
@@ -77,15 +77,15 @@
 	};
 
 	const DEPLOY = {
-		title: 'One deploy, start to finish',
+		title: 'One release of this site, start to finish',
 		stages: [
-			{ name: 'Clean tree', brand: 'Git', detail: 'or it refuses' },
-			{ name: 'Build', brand: 'Docker', detail: 'tagged @commit' },
-			{ name: 'Compose up', icon: 'cube', detail: 'config first' },
-			{ name: 'Health poll', icon: 'pulse', detail: '30 s to answer' },
-			{ name: 'Cron rewritten', icon: 'clock', detail: 'collectors last' }
+			{ name: 'Version tag', brand: 'Git', detail: 'pushed by hand' },
+			{ name: 'Build', brand: 'Docker', detail: 'GitHub Actions' },
+			{ name: 'Pull', icon: 'cube', detail: 'by version' },
+			{ name: 'Health check', icon: 'pulse', detail: 'compose --wait' },
+			{ name: 'Logged', icon: 'clock', detail: 'version, time' }
 		],
-		note: 'Any failure restores the previous commit’s stack and the crontab it replaced.'
+		note: 'If the new container never turns healthy, the script puts the previous version back.'
 	};
 
 	/* What the API promises about itself, as numbers. */
@@ -114,43 +114,43 @@
 
 	/* The archive is pinned to cores 0-1 by cpuset — the 7-day means show it. */
 	const CORES = [
-		{ id: 0, percent: 27.9, detail: 'archive + compaction, pinned' },
-		{ id: 1, percent: 31.7, detail: 'archive + compaction, pinned' },
-		{ id: 2, percent: 3.3, detail: 'everything else' },
-		{ id: 3, percent: 3.3, detail: 'everything else' }
+		{ id: 0, percent: 37.3, detail: 'archive + compaction, pinned' },
+		{ id: 1, percent: 37.7, detail: 'archive + compaction, pinned' },
+		{ id: 2, percent: 10.6, detail: 'everything else' },
+		{ id: 3, percent: 4.0, detail: 'everything else' }
 	];
 
-	/* Read off Prometheus and node_exporter on 2026-09-02, not asserted. */
+	/* Read off the status API, the kernel's disk counters and vnstat on 2026-12-24, not asserted. */
 	const MEASURED = [
 		{
 			label: 'Processor draw',
-			value: '3.0 / 15.0 W',
+			value: '3.5 / 17.5 W',
 			note: 'p50 and peak over 30 days, package plus DRAM by RAPL'
 		},
 		{
 			label: 'CPU temperature',
-			value: '42 / 45 °C',
+			value: '42 / 68 °C',
 			note: 'now and p99 over 30 days, on passive airflow in a cupboard'
 		},
 		{
 			label: 'Written per day',
-			value: '18.7 / 2.7 GB',
-			note: 'NVMe and SSD, 7-day means. The NVMe takes the write-ahead tape so the SSD does not'
+			value: '58 / 5.7 GB',
+			note: 'NVMe and SSD, means over the 60 days since the last reboot. The NVMe takes the write-ahead tape so the SSD does not'
 		},
 		{
 			label: 'Network moved',
-			value: '603 GiB',
-			note: 'in August. About 3 Mbit/s average, or 0.35% of the link'
+			value: '1.85 TiB',
+			note: 'in November. About 6 Mbit/s average, or 0.6% of the link'
 		},
 		{
-			label: 'Metrics on disk',
-			value: '226 MB',
-			note: 'Prometheus after a month at 15-second scrapes, across two targets'
+			label: 'Uptime',
+			value: '60 days',
+			note: 'since the last reboot, as of 24 December 2026'
 		},
 		{
 			label: 'Public probe',
-			value: '0 in 7 d',
-			note: 'the blackbox check has not seen a 2xx, because the site is not served at that origin yet'
+			value: '107 ms',
+			note: 'median blackbox check of this site over 30 days, with every sampled check answered'
 		}
 	];
 
@@ -159,34 +159,34 @@
 		{
 			icon: 'pulse',
 			term: 'Health',
-			text: 'Containers restart unless stopped. The collector’s check is a dead-man switch that fails if a gating feed goes quiet, so a hung process gets replaced instead of sitting there silent.'
+			text: 'Containers restart unless stopped. The collector’s check fails if a feed it depends on goes quiet, and the archive messages me on Telegram when data is at risk.'
 		},
 		{
 			icon: 'adjustments',
 			term: 'Isolation',
-			text: 'Memory, CPU and PID limits on all eight. The archive is pinned by cpuset rather than given a quota, because a quota caps CPU-seconds but still lets the scheduler jitter all four cores.'
+			text: 'Memory, CPU and PID limits on all nine. The archive is pinned by cpuset rather than given a quota, because a quota caps CPU-seconds but still lets the scheduler jitter all four cores.'
 		},
 		{
 			icon: 'shield',
 			term: 'Updates',
-			text: 'Security updates apply unattended. Every image is pinned by digest, so nothing moves underneath me until I move it.'
+			text: 'Security updates apply unattended. The monitoring images are pinned by digest and the site by version, so nothing moves underneath me until I move it.'
 		},
 		{
 			icon: 'clock',
 			term: 'Time',
-			text: 'chrony against four peers, holding about 100 µs RMS offset. The archive’s timestamps are worth what this is worth, so it is sampled every minute.'
+			text: 'chrony against eight sources, with a median RMS offset of about 130 µs over the last week. The archive’s timestamps are worth what this is worth, so it is sampled every minute.'
 		},
 		{
 			icon: 'database',
 			term: 'Backups',
-			text: 'The irreplaceable part is small enough to copy nightly and is not being copied nightly. One manual snapshot exists. That is the open gap.'
+			text: 'My laptop pulls a working copy of the archive, but a synced copy is not a backup and nothing is kept off site. That is the open gap.'
 		}
 	];
 
 	const LIMITS = [
 		{
-			term: 'Nothing alerts',
-			text: 'metrics get collected, stored and drawn, and no one is paged. That is how a dead collector ran for six days in August: visible on a dashboard, announced to nobody.'
+			term: 'Only the archive alerts',
+			text: 'a dead collector went unnoticed for six days in August, so lost data now messages me on Telegram. The host’s own metrics are still only drawn, and nobody is paged about those.'
 		},
 		{
 			term: 'Prometheus does not watch itself',
@@ -194,15 +194,11 @@
 		},
 		{
 			term: 'Ten-year retention is a config line',
-			text: '226 MB after a month says nothing about year three, and nothing downsamples.'
-		},
-		{
-			term: 'The probe has never gone green',
-			text: 'it watches an origin that does not serve the site yet. The check is right and the dashboard says so, which is correct behaviour and still a red light.'
+			text: '226 MB after the first month says nothing about year three, and nothing downsamples.'
 		},
 		{
 			term: 'One host',
-			text: 'one power supply, one uplink, one pair of disks, no failover. A reboot is an outage, and for the capture a hole in the data.'
+			text: 'one power supply, one uplink, one pair of disks, no failover. A reboot takes this site down. The archive survives it, because a cloud VM records the same feeds.'
 		}
 	];
 
@@ -311,7 +307,7 @@
 		<div>
 			<StudyHead label="ingress" title="Nothing on the box listens to the internet" lede="There is no port forwarding and no public SSH to find. A tunnel daemon dials out and holds the connection open from the inside." />
 			<p class="prose">
-				Two services bind a host port at all, and both bind loopback only. Everything else
+				Containers that publish a host port bind it to loopback only. Everything else
 				talks over a private Docker network. Containers drop all capabilities and run with
 				<code>no-new-privileges</code>; the API also runs as an unprivileged uid on a
 				read-only root filesystem, with a 16 MB <code>noexec,nosuid</code> tmpfs as the only
@@ -389,7 +385,7 @@
 	<!-- The same box, read off its own instruments rather than described. -->
 	<section class="box row">
 		<div>
-			<StudyHead label="measured" title="What it costs to run" lede="Read off Prometheus and node_exporter on 2026-09-02." />
+			<StudyHead label="measured" title="What it costs to run" lede="Read off the box’s own instruments on 24 December 2026." />
 
 			<div class="cores">
 				<span class="cores-head">7-day mean busy, per core</span>
@@ -429,13 +425,13 @@
 	<!-- Shipping, which on a single box is mostly about how to undo it. -->
 	<section class="box row">
 		<div>
-			<StudyHead label="shipping" title="Deploys are commit-only" lede="The script refuses to run against a dirty tree and tags the image with the commit SHA, so whatever is running has a name in the history." />
+			<StudyHead label="shipping" title="Releases are tags" lede="The server never builds this site. A version tag makes GitHub Actions build the image, so whatever is running has a name in the history." />
 			<p class="prose">
-				A rollback trap is armed before anything changes. Its target defaults to the parent
-				commit and can be named explicitly, which matters the one time you need to skip back
-				over a bad one. The crontab that drives the collectors is captured before it is
-				rewritten and restored with everything else, because a half-rolled-back deploy that
-				leaves new cron lines behind is the failure that would actually have bitten.
+				One script pulls a named version and waits for its health check. If that fails, it
+				puts the previous version back by itself. Rolling back by hand is the same command
+				with an older number, and each successful deploy is logged with the version it
+				replaced. The cost is that a release needs me at a keyboard, because nothing on the
+				internet is allowed to trigger one.
 			</p>
 		</div>
 
